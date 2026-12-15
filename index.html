@@ -41,8 +41,8 @@
       "@type": "ItemList",
       "name": "안내 중인 분양 현장",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "첨단3지구 제일풍경채" },
-        { "@type": "ListItem", "position": 2, "name": "첨단3지구 호반써밋" },
+        { "@type": "ListItem", "position": 1, "name": "첨단3지구 제일풍경채", "url": "https://modelhousepage.com/jeil/" },
+        { "@type": "ListItem", "position": 2, "name": "첨단3지구 호반써밋", "url": "https://modelhousepage.com/hoban/" },
         { "@type": "ListItem", "position": 3, "name": "올 뉴 챔피언스시티" },
         { "@type": "ListItem", "position": 4, "name": "송암공원 중흥S클래스 SK VIEW" },
         { "@type": "ListItem", "position": 5, "name": "광주 센테니얼 아이파크 오피스텔" },
@@ -111,6 +111,9 @@
   .item .meta{margin-top:6px;font-size:14px;color:var(--ink-soft);grid-column:2 / 3;line-height:1.7}
   .item .meta em{font-style:normal;color:var(--ink-faint);margin:0 8px}
   .item .go{font-size:13px;color:var(--ink-faint);white-space:nowrap;letter-spacing:.02em;grid-column:3 / 4;grid-row:1 / 2;align-self:center}
+  a.item{transition:background .18s ease}
+  a.item:hover{background:rgba(138,106,69,.05)}
+  a.item:hover .go{color:var(--accent)}
 
   .note{margin-top:26px;font-size:13.5px;color:var(--ink-faint);line-height:1.85}
   .note code{font-family:inherit;color:var(--ink-soft)}
@@ -165,18 +168,18 @@
         <span>Now Open</span>
       </div>
       <div class="list">
-        <div class="item">
+        <a class="item" href="/jeil/">
           <div class="no">01</div>
           <div class="name">첨단3지구 제일풍경채</div>
-          <div class="go">상담 1800-6589</div>
+          <div class="go">상세 안내 · 방문예약 →</div>
           <div class="meta">광주 광산구 첨단3지구 A6BL <em>|</em> 11개동 638세대 <em>|</em> 84 · 115 · 129㎡</div>
-        </div>
-        <div class="item">
+        </a>
+        <a class="item" href="/hoban/">
           <div class="no">02</div>
           <div class="name">첨단3지구 호반써밋</div>
-          <div class="go">상담 1800-6589</div>
+          <div class="go">상세 안내 · 방문예약 →</div>
           <div class="meta">광주 광산구 첨단3지구 A7BL · A8BL <em>|</em> 805세대 <em>|</em> 84 · 117 · 135㎡</div>
-        </div>
+        </a>
         <div class="item">
           <div class="no">03</div>
           <div class="name">올 뉴 챔피언스시티</div>
@@ -203,7 +206,7 @@
         </div>
       </div>
       <p class="note">
-        단지별 상세 페이지(평면도 · 입지 · 방문예약)는 <code>/jeil</code>, <code>/hoban</code> 등 주소로 순차 연결할 예정입니다. 준비 전까지는 대표 상담 <strong>1800-6589</strong>로 문의해 주세요.
+        01 · 02번 현장(첨단3지구 제일풍경채 · 첨단3지구 호반써밋)은 단지별 상세 페이지(평면도 · 입지 · 방문예약)로 연결되어 있습니다. 03번 이후 현장은 순차 연결 예정이며, 준비 전까지는 대표 상담 <strong>1800-6589</strong>로 문의해 주세요.
       </p>
     </div>
   </section>
