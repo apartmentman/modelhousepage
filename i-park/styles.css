@@ -180,8 +180,8 @@ h1,h2,h3{color:var(--ink);line-height:1.25;letter-spacing:-.03em}
 }
 .hero-cta:hover{background:var(--accent);transform:translateY(-1px);box-shadow:0 20px 34px -18px rgba(43,31,28,.9)}
 .hero-sms{
-  display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:center;
-  max-width:520px;margin-top:14px;padding:8px 15px;
+  display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:center;
+  width:fit-content;max-width:100%;margin:15px auto 0;padding:8px 15px;
   border:1px solid #dfe4dd;border-radius:999px;
   background:rgba(255,255,255,.72);
   font-size:12px;line-height:1.5;font-weight:600;color:#5f7464;letter-spacing:-.01em;
