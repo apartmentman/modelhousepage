@@ -1,4 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#523C2C"/>
-  <text x="32" y="45" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="38" fill="#E8D6B2">S</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="호반써밋">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A63224"/>
+      <stop offset="1" stop-color="#6C1810"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="92" ry="92" fill="url(#bg)"/>
+  <g fill="#DFD9CD">
+    <rect x="122" y="216" width="126" height="168"/>
+    <rect x="110" y="200" width="150" height="18"/>
+  </g>
+  <g fill="#F8F5EF">
+    <rect x="264" y="166" width="132" height="218"/>
+    <rect x="252" y="148" width="156" height="20"/>
+  </g>
+  <g fill="#7C1F15">
+    <rect x="142.0" y="232.0" width="33.0" height="33.3"/>
+    <rect x="195.0" y="232.0" width="33.0" height="33.3"/>
+    <rect x="142.0" y="285.3" width="33.0" height="33.3"/>
+    <rect x="195.0" y="285.3" width="33.0" height="33.3"/>
+    <rect x="142.0" y="338.7" width="33.0" height="33.3"/>
+    <rect x="195.0" y="338.7" width="33.0" height="33.3"/>
+    <rect x="284.0" y="206.0" width="36.0" height="34"/>
+    <rect x="340.0" y="206.0" width="36.0" height="34"/>
+    <rect x="284.0" y="260.0" width="36.0" height="34"/>
+    <rect x="340.0" y="260.0" width="36.0" height="34"/>
+    <rect x="284.0" y="314.0" width="36.0" height="34"/>
+    <rect x="340.0" y="314.0" width="36.0" height="34"/>
+  </g>
+  <rect x="96" y="384" width="324" height="8" fill="#ECD088"/>
 </svg>
