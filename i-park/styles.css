@@ -680,6 +680,7 @@ body.modal-open{overflow:hidden}
   border:1px solid #eadbce;border-radius:50%;background:rgba(255,255,255,.72);color:#8a7871;cursor:pointer;
 }
 .evt-x:hover{background:#f6ece4;color:var(--ink)}
+.evt-card:focus,.evt-card:focus-visible{outline:none}
 .evt-x svg{width:15px;height:15px}
 .evt-eyebrow{
   font-family:var(--serif);font-size:10px;font-weight:600;

@@ -433,7 +433,14 @@
       });
     }
     if (!evtHiddenToday()) {
-      setTimeout(function () { openModal(eventModal); }, 420);
+      setTimeout(function () {
+        openModal(eventModal);
+        /* 닫기(X) 버튼 대신 카드 자체에 초점을 둬 첫 화면에 포커스 링이 보이지 않게 한다 */
+        var card = eventModal.querySelector('.evt-card');
+        if (card && card.focus) {
+          try { card.focus({ preventScroll: true }); } catch (err) { card.focus(); }
+        }
+      }, 420);
     }
   }
 
