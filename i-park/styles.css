@@ -179,6 +179,15 @@ h1,h2,h3{color:var(--ink);line-height:1.25;letter-spacing:-.03em}
   transition:background .18s ease,transform .18s ease,box-shadow .18s ease;
 }
 .hero-cta:hover{background:var(--accent);transform:translateY(-1px);box-shadow:0 20px 34px -18px rgba(43,31,28,.9)}
+.hero-sms{
+  display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:center;
+  max-width:520px;margin-top:14px;padding:8px 15px;
+  border:1px solid #dfe4dd;border-radius:999px;
+  background:rgba(255,255,255,.72);
+  font-size:12px;line-height:1.5;font-weight:600;color:#5f7464;letter-spacing:-.01em;
+}
+.hero-sms svg{width:14px;height:14px;flex:none;color:#7d9182}
+.hero-sms b{font-weight:800;color:#4d6253}
 .hero-band{display:block;width:100%}
 .hero-band img{width:100%;height:auto;max-height:76vh;object-fit:cover;object-position:center top;display:block}
 
@@ -213,6 +222,15 @@ h1,h2,h3{color:var(--ink);line-height:1.25;letter-spacing:-.03em}
 }
 .promo-k{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--accent)}
 .promo-d{margin-top:10px;font-size:clamp(13.5px,1.5vw,15px);color:#6b5a53;line-height:1.75}
+.promo-sms{
+  display:flex;align-items:flex-start;gap:9px;
+  max-width:520px;margin:14px auto 0;padding:11px 15px;
+  border:1px solid #dfe4dd;border-radius:12px;
+  background:#f6f8f4;text-align:left;
+  font-size:clamp(12px,1.35vw,12.8px);line-height:1.65;font-weight:600;color:#5a6d5e;letter-spacing:-.01em;
+}
+.promo-sms svg{width:16px;height:16px;flex:none;margin-top:1px;color:#7d9182}
+.promo-sms b{font-weight:800;color:#42553f}
 .promo-call{
   margin-top:16px;
   display:inline-flex;align-items:center;gap:10px;
@@ -377,6 +395,15 @@ h1,h2,h3{color:var(--ink);line-height:1.25;letter-spacing:-.03em}
 }
 .form-card h2{text-align:center;font-size:clamp(18px,2.2vw,22px);font-weight:800;letter-spacing:-.04em}
 .form-sub{margin-top:8px;text-align:center;font-size:13px;color:var(--muted)}
+.form-sms{
+  display:flex;align-items:flex-start;gap:9px;
+  margin-top:14px;padding:12px 15px;
+  border:1px solid #e2e7e0;border-radius:12px;
+  background:#f7f9f5;text-align:left;
+  font-size:12.3px;line-height:1.65;font-weight:600;color:#5a6d5e;letter-spacing:-.01em;
+}
+.form-sms svg{width:16px;height:16px;flex:none;margin-top:1px;color:#7d9182}
+.form-sms b{font-weight:800;color:#42553f}
 .rc-form{margin-top:20px}
 .f-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .f-field{margin-top:14px;min-width:0}
@@ -625,6 +652,91 @@ input[aria-invalid="true"]{border-color:#e29ba2;background:#fdf7f4}
 }
 .btn-call[hidden],.modal-info[hidden]{display:none!important}
 body.modal-open{overflow:hidden}
+
+/* ---------- 12-2. 청약 + 계약 EVENT 팝업 ---------- */
+.modal-evt{z-index:230;padding:clamp(14px,4vw,24px)}
+.evt-card{
+  position:relative;width:100%;max-width:412px;
+  max-height:min(90vh,660px);overflow:auto;
+  padding:clamp(26px,5.4vw,34px) clamp(20px,4.6vw,28px) clamp(18px,3.4vw,22px);
+  border:1px solid #e8d9cb;border-radius:22px;
+  background:linear-gradient(180deg,#fffdfa 0%,#fdf7ef 62%,#faf3ea 100%);
+  box-shadow:0 34px 70px -28px rgba(38,20,16,.55);
+  text-align:center;
+  animation:evtIn .34s cubic-bezier(.22,.61,.24,1) both;
+}
+.evt-card::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:22px 22px 0 0;
+  background:linear-gradient(90deg,var(--accent) 0%,var(--accent-d) 52%,var(--sage) 100%);
+}
+@keyframes evtIn{
+  from{opacity:0;transform:translateY(16px) scale(.975)}
+  to{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){.evt-card{animation:none}}
+.evt-x{
+  position:absolute;top:12px;right:12px;
+  width:32px;height:32px;display:flex;align-items:center;justify-content:center;
+  border:0;border-radius:50%;background:#f6ede5;color:#8a7871;cursor:pointer;
+}
+.evt-x:hover{background:#efe2d7;color:var(--ink)}
+.evt-x svg{width:15px;height:15px}
+.evt-eyebrow{
+  font-family:var(--serif);font-size:10px;font-weight:600;
+  letter-spacing:.26em;text-transform:uppercase;color:#b6a396;
+}
+.evt-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:11px;height:31px;padding:0 16px;
+  border:1px solid #eed7d1;border-radius:999px;background:#fdf2ef;
+  color:var(--accent-d);font-size:12px;font-weight:800;letter-spacing:.02em;
+}
+.evt-badge i{font-style:normal;color:#c39a90;font-weight:600}
+.evt-badge em{
+  font-style:normal;margin-left:2px;padding-left:8px;border-left:1px solid #eed7d1;
+  color:var(--sage);font-weight:800;letter-spacing:.16em;font-size:11px;
+}
+.evt-icon{
+  width:56px;height:56px;margin:16px auto 0;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid #ecdccf;border-radius:50%;
+  background:radial-gradient(circle at 50% 30%,#fffdfa,#f9efe4);
+  color:var(--accent);
+}
+.evt-icon svg{width:26px;height:26px}
+.evt-card .evt-title{
+  margin-top:14px;padding:0;text-align:center;
+  font-size:clamp(14.5px,3.6vw,16px);font-weight:700;color:#6b5a53;letter-spacing:-.02em;
+}
+.evt-gift{
+  margin-top:5px;
+  font-size:clamp(23px,6.2vw,28px);font-weight:800;color:var(--accent-d);
+  letter-spacing:-.055em;line-height:1.28;
+}
+.evt-desc{
+  margin-top:13px;padding:0 2px;
+  font-size:clamp(12.2px,3.1vw,12.8px);line-height:1.72;color:#6d5c55;letter-spacing:-.01em;
+}
+.evt-desc b{font-weight:800;color:#43543f}
+.evt-cta{
+  width:100%;height:52px;margin-top:18px;
+  border:0;border-radius:999px;background:var(--navy);color:#fff;
+  font-family:inherit;font-size:15.5px;font-weight:800;letter-spacing:-.01em;
+  cursor:pointer;box-shadow:0 18px 30px -20px rgba(43,31,28,.9);
+  transition:background .18s ease,transform .18s ease;
+}
+.evt-cta:hover{background:var(--accent);transform:translateY(-1px)}
+.evt-foot{
+  margin-top:11px;display:flex;align-items:center;justify-content:center;gap:9px;
+  font-size:11.5px;color:#b3a49b;
+}
+.evt-mini{
+  border:0;background:none;padding:3px 1px;
+  font-family:inherit;font-size:11.5px;font-weight:700;color:#8a7871;cursor:pointer;
+  text-decoration:underline;text-underline-offset:3px;text-decoration-color:#dccabe;
+}
+.evt-mini:hover{color:var(--ink);text-decoration-color:#b9a294}
+.evt-note{margin-top:9px;font-size:10px;line-height:1.6;color:#b7a89f;letter-spacing:-.01em}
 
 /* ---------- 13. 반응형 ---------- */
 @media (max-width:1024px){

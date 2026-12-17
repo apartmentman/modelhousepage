@@ -2,15 +2,15 @@
   'use strict';
 
   /* =====================================================================
-     [설정] 상담신청·방문예약 알림 연동
-     신청 버튼을 누르면 별도 절차 없이 realnest@naver.com 으로 신청 내용이
-     자동 전송되고, 신청자에게는 완료 안내 창이 표시됩니다.
+     [설정] 관심고객 등록 알림 연동
+     등록 버튼을 누르면 별도 절차 없이 realnest@naver.com 으로 등록 내용이
+     자동 전송되고, 등록자에게는 완료 안내 창이 표시됩니다.
      ===================================================================== */
   var NOTIFICATION_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyAYxWrnKOfKm80mg0H-g2mHyw7LARbAmCsqJEgHjDoFHV6Yhil_04QSLHeY1WFv7UA6g/exec';
   var NOTIFICATION_EMAIL    = 'realnest@naver.com';
   var SALES_PHONE           = '1800-6589';
-  var AGENCY_SUBJECT        = '[아이파크 무등산 스카이포레] 상담신청·방문예약';
-  var SITE_LABEL            = '아이파크 무등산 스카이포레';
+  var AGENCY_SUBJECT        = '[아이파크 무등산 스카이포레] 관심고객등록';
+  var SITE_LABEL            = '아이파크 무등산 스카이포레 / 관심고객등록';
 
   /* ---------------- 헤더 ---------------- */
   var header = document.getElementById('hd');
@@ -312,6 +312,7 @@
   var openModalEl = null;
   var lastFocused = null;
   var modalHistoryPushed = false;
+  var wantFormScroll = false;
 
   function openModal(el) {
     if (!el) return;
@@ -349,6 +350,10 @@
       modalHistoryPushed = false;
       closeModal(openModalEl, true);
     }
+    if (wantFormScroll) {
+      wantFormScroll = false;
+      setTimeout(scrollToRegForm, 80);
+    }
   });
 
   var policyModal = document.getElementById('policyModal');
@@ -373,12 +378,64 @@
 
   if (modalCloseBtn) modalCloseBtn.addEventListener('click', function () { closeModal(modal); });
   if (modalConfirm) modalConfirm.addEventListener('click', function () { closeModal(modal); });
-  [dateModal, timeModal, policyModal, modal].forEach(function (m) {
+  [dateModal, timeModal, policyModal, modal, document.getElementById('eventModal')].forEach(function (m) {
     if (!m) return;
     m.addEventListener('click', function (e) {
       if (e.target === m) closeModal(m);
     });
   });
+
+  /* ---------------- 청약 + 계약 EVENT 팝업 ---------------- */
+  var eventModal = document.getElementById('eventModal');
+  var evtClose = document.getElementById('evtClose');
+  var evtCta = document.getElementById('evtCta');
+  var evtToday = document.getElementById('evtToday');
+  var evtLater = document.getElementById('evtLater');
+  var EVT_HIDE_KEY = 'ipark_event_hide_until';
+
+  function todayStamp() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function evtHiddenToday() {
+    try { return window.localStorage.getItem(EVT_HIDE_KEY) === todayStamp(); }
+    catch (err) { return false; }
+  }
+  function evtHideToday() {
+    try { window.localStorage.setItem(EVT_HIDE_KEY, todayStamp()); }
+    catch (err) { /* 저장할 수 없으면 이번 방문에서만 닫힌다 */ }
+  }
+  function scrollToRegForm() {
+    var target = document.getElementById('contact-section');
+    if (!target) return;
+    var head = document.getElementById('hd');
+    var offset = (head ? head.offsetHeight : 0) + 10;
+    var top = target.getBoundingClientRect().top + (window.pageYOffset || 0) - offset;
+    window.scrollTo({ top: top > 0 ? top : 0, behavior: 'smooth' });
+  }
+
+  if (eventModal) {
+    [evtClose, evtLater].forEach(function (b) {
+      if (b) b.addEventListener('click', function () { closeModal(eventModal); });
+    });
+    if (evtToday) {
+      evtToday.addEventListener('click', function () {
+        evtHideToday();
+        closeModal(eventModal);
+      });
+    }
+    if (evtCta) {
+      evtCta.addEventListener('click', function () {
+        wantFormScroll = true;
+        closeModal(eventModal);
+        /* 뒤로가기로 닫힐 때는 popstate에서 스크롤하고, 그 밖에는 이 시간차로 처리 */
+        setTimeout(scrollToRegForm, 380);
+      });
+    }
+    if (!evtHiddenToday()) {
+      setTimeout(function () { openModal(eventModal); }, 420);
+    }
+  }
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
@@ -450,7 +507,7 @@
       '방문 희망시간: ' + p['방문희망시간'],
       '상담 요청내용: ' + p['상담내용'],
       '',
-      '위와 같이 상담신청 및 방문예약을 신청합니다.'
+      '위와 같이 관심고객 등록을 신청합니다.'
     ];
     return 'mailto:' + NOTIFICATION_EMAIL +
       '?subject=' + encodeURIComponent(subject) +
@@ -498,8 +555,8 @@
     renderModalDetails(payload);
     if (result.status === 'sent') {
       modalIcon.classList.remove('is-warn');
-      modalTitle.textContent = '상담 신청이 접수되었습니다';
-      modalSub.textContent = '담당자가 확인 후 바로 연락드리겠습니다.';
+      modalTitle.textContent = '관심고객 등록이 완료되었습니다';
+      modalSub.textContent = '담당자가 확인 후 바로 연락드리며, 청약일정·분양가 확정 소식은 문자로 안내드립니다.';
       modalNote.hidden = true;
       modalNote.textContent = '';
       modalInfo.hidden = false;
@@ -562,14 +619,22 @@
       '개인정보동의': '동의'
     };
 
-    /* 구글 Apps Script 웹앱으로 바로 전송 (site / name / phone / visitDate / visitTime / message) */
+    /* 구글 Apps Script 웹앱으로 바로 전송 — 영문 키(site/name/…)와 한글 키(이름/연락처/…)를 함께 보내
+       어느 버전의 스크립트에서도 등록 내용이 메일로 온전히 전달되도록 한다. */
     var sendPayload = {
+      _subject: AGENCY_SUBJECT + ' · ' + name,
       site: SITE_LABEL,
       name: name,
       phone: formatPhone(digits),
       visitDate: payload['방문희망일'],
       visitTime: payload['방문희망시간'],
-      message: payload['상담내용']
+      message: payload['상담내용'],
+      '이름': payload['이름'],
+      '연락처': payload['연락처'],
+      '방문희망일': payload['방문희망일'],
+      '방문희망시간': payload['방문희망시간'],
+      '상담내용': payload['상담내용'],
+      '개인정보동의': payload['개인정보동의']
     };
 
     submitting = true;
