@@ -39,7 +39,13 @@
       tab.setAttribute('tabindex', on ? '0' : '-1');
     });
     ppanels.forEach(function (panel) {
-      panel.hidden = panel.getAttribute('data-panel') !== key;
+      var on = panel.getAttribute('data-panel') === key;
+      panel.hidden = !on;
+      if (on) {
+        Array.prototype.forEach.call(panel.querySelectorAll('.reveal'), function (el) {
+          el.classList.add('in');
+        });
+      }
     });
   }
   ptabs.forEach(function (tab, idx) {
@@ -622,6 +628,10 @@
       });
     }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
     revealEls.forEach(function (el) { io.observe(el); });
+    /* 안전장치: 화면 밖에서 관측되지 않은 요소도 일정 시간 뒤에는 보이게 한다 */
+    setTimeout(function () {
+      revealEls.forEach(function (el) { el.classList.add('in'); });
+    }, 2200);
   } else {
     revealEls.forEach(function (el) { el.classList.add('in'); });
   }
