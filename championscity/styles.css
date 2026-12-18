@@ -170,7 +170,7 @@ h1,h2,h3{color:var(--ink);line-height:1.25;letter-spacing:-.03em}
 }
 .hero-cta:hover{background:var(--accent-d);transform:translateY(-1px);box-shadow:0 20px 34px -18px rgba(22,35,60,.9)}
 .hero-band{display:block;width:100%}
-.hero-band img{width:100%;height:auto;max-height:76vh;object-fit:cover;object-position:center 72%;display:block}
+.hero-band img{width:100%;height:auto;max-height:76vh;object-fit:cover;object-position:center 85%;display:block}
 .hero-note{
   margin-top:14px;font-size:11.5px;line-height:1.7;
   color:#96938a;letter-spacing:-.01em;
