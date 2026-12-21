@@ -54,7 +54,6 @@
     } else {
       modalHistoryPushed = false;
     }
-    if (fromPopstate && lightboxState) lightboxState = null;
     if (lastFocused && lastFocused.focus) lastFocused.focus();
   }
 
@@ -64,98 +63,6 @@
       closeModal(openModalEl, true);
     }
   });
-
-  /* ---------------- 단지 전환 탭 ---------------- */
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
-  var panels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
-
-  function activateTab(tab) {
-    if (!tab) return;
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.classList.toggle('is-active', on);
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
-    });
-    panels.forEach(function (p) {
-      var on = p.id === tab.getAttribute('aria-controls');
-      p.hidden = !on;
-      if (on) revealInside(p);
-    });
-  }
-
-  tabs.forEach(function (tab, i) {
-    tab.addEventListener('click', function () { activateTab(tab); });
-    tab.addEventListener('keydown', function (e) {
-      var next = null;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(i + 1) % tabs.length];
-      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(i - 1 + tabs.length) % tabs.length];
-      else if (e.key === 'Home') next = tabs[0];
-      else if (e.key === 'End') next = tabs[tabs.length - 1];
-      if (next) {
-        e.preventDefault();
-        activateTab(next);
-        next.focus();
-      }
-    });
-  });
-
-  /* ---------------- 이미지 확대 라이트박스 ---------------- */
-  var lightbox = document.getElementById('lightbox');
-  var lbImg = document.getElementById('lbImg');
-  var lbCap = document.getElementById('lbCap');
-  var lbClose = document.getElementById('lbClose');
-  var lbPrev = document.getElementById('lbPrev');
-  var lbNext = document.getElementById('lbNext');
-  var lightboxState = null;
-
-  function itemsInGroup(group) {
-    return Array.prototype.slice.call(document.querySelectorAll('[data-lb-group="' + group + '"]'));
-  }
-
-  function renderLightbox() {
-    if (!lightboxState) return;
-    var items = lightboxState.items;
-    var item = items[lightboxState.index];
-    if (!item) return;
-    lbImg.src = item.getAttribute('data-lb-src');
-    lbImg.alt = item.getAttribute('data-lb-cap') || '';
-    lbCap.textContent = item.getAttribute('data-lb-cap') || '';
-    var multi = items.length > 1;
-    lbPrev.hidden = !multi;
-    lbNext.hidden = !multi;
-  }
-
-  function openLightbox(trigger) {
-    var group = trigger.getAttribute('data-lb-group') || ('single-' + trigger.getAttribute('data-lb-src'));
-    var items = itemsInGroup(group);
-    if (!items.length) items = [trigger];
-    var idx = items.indexOf(trigger);
-    if (idx < 0) idx = 0;
-    lightboxState = { items: items, index: idx };
-    renderLightbox();
-    openModal(lightbox);
-  }
-
-  function stepLightbox(dir) {
-    if (!lightboxState) return;
-    var n = lightboxState.items.length;
-    if (n < 2) return;
-    lightboxState.index = (lightboxState.index + dir + n) % n;
-    renderLightbox();
-  }
-
-  Array.prototype.forEach.call(document.querySelectorAll('[data-lb-src]'), function (el) {
-    el.addEventListener('click', function () { openLightbox(el); });
-  });
-  if (lbClose) lbClose.addEventListener('click', function () { closeModal(lightbox); });
-  if (lbPrev) lbPrev.addEventListener('click', function () { stepLightbox(-1); });
-  if (lbNext) lbNext.addEventListener('click', function () { stepLightbox(1); });
-  if (lightbox) {
-    lightbox.addEventListener('click', function (e) {
-      if (e.target === lightbox || e.target === lightbox.querySelector('.lb-card')) closeModal(lightbox);
-    });
-  }
 
   /* ---------------- 입력 필드 / 연락처 자동 포맷 ---------------- */
   function formatPhone(raw) {
@@ -181,7 +88,6 @@
   var phoneInput = document.getElementById('phoneInput');
   var dateInput = document.getElementById('dateInput');
   var timeInput = document.getElementById('timeInput');
-  var memoInput = document.getElementById('memoInput');
   var consentCheck = document.getElementById('consentCheck');
   var submitBtn = document.getElementById('submitBtn');
   var targetInputs = Array.prototype.slice.call(document.querySelectorAll('input[name="target"]'));
@@ -467,10 +373,6 @@
   });
 
   document.addEventListener('keydown', function (e) {
-    if (openModalEl === lightbox) {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); stepLightbox(-1); return; }
-      if (e.key === 'ArrowRight') { e.preventDefault(); stepLightbox(1); return; }
-    }
     if (e.key === 'Escape') {
       if (openModalEl) closeModal(openModalEl);
       return;
@@ -577,7 +479,7 @@
     if (result.status === 'sent') {
       modalIcon.classList.remove('is-warn');
       modalTitle.textContent = '방문예약 신청이 접수되었습니다';
-      modalSub.textContent = '담당자가 확인 후 바로 연락드리겠습니다.';
+      modalSub.textContent = '사전 방문예약 후 문자로 위치와 관람 일정을 안내드립니다.';
       modalNote.hidden = true;
       modalNote.textContent = '';
       modalInfo.hidden = false;
@@ -634,7 +536,7 @@
     var target = selectedTarget();
     var dateLabel = visitDateLabel() || '미지정';
     var timeLabel = (timeInput && timeInput.value) || '미지정';
-    var memo = (memoInput && memoInput.value.trim()) || '미지정';
+    var memo = '미지정';
 
     var rows = [
       ['관람 단지', target],
@@ -677,15 +579,8 @@
   updateSubmitLabel();
 
   /* ---------------- 등장 애니메이션 ---------------- */
-  function revealInside(root) {
-    if (!root) return;
-    Array.prototype.forEach.call(root.querySelectorAll('.reveal'), function (el) {
-      el.classList.add('in');
-    });
-  }
-
   function markOrganic() {
-    Array.prototype.forEach.call(document.querySelectorAll('.sec-h, .cmp-wrap, .tabs, .p-head, .p-facts, .p-sub, .plans-grid, .duo, .zoom-fig--wide, .p-points, .gal, .p-link, .tour-lead, .steps li, .tour-note, .form-card'), function (el) {
+    Array.prototype.forEach.call(document.querySelectorAll('.facts, .sec-h, .cmp-wrap, .promo-card, .jump, .p-head, .p-facts, .p-sub, .shot, .plans-grid, .p-points, .gal, .gal-wide, .p-link, .form-card'), function (el) {
       el.classList.add('reveal');
     });
   }
