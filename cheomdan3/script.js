@@ -580,7 +580,7 @@
 
   /* ---------------- 등장 애니메이션 ---------------- */
   function markOrganic() {
-    Array.prototype.forEach.call(document.querySelectorAll('.facts, .sec-h, .cmp-wrap, .promo-card, .jump, .p-head, .p-facts, .p-sub, .shot, .plans-grid, .p-points, .gal, .gal-wide, .p-link, .form-card'), function (el) {
+    Array.prototype.forEach.call(document.querySelectorAll('.facts, .sec-h, .promo-card, .jump, .p-head, .p-facts, .p-sub, .shot, .plans-grid, .p-points, .gal, .gal-wide, .p-link, .form-card'), function (el) {
       el.classList.add('reveal');
     });
   }
