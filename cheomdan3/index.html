@@ -676,5 +676,70 @@
 </div>
 
 <script src="script.js?v=20261221a"></script>
+<!-- ===== [2026-12-25] 호반써밋 첨단3지구 12.25~12.27 선착순 추첨 EVENT 팝업 (12.27 23:59 자동 종료) ===== -->
+<style>
+#event-popup-20261225{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.62);-webkit-tap-highlight-color:transparent}
+#event-popup-20261225[hidden]{display:none!important}
+#event-popup-20261225 .evpop-card{position:relative;display:flex;flex-direction:column;width:100%;max-width:min(90vw,400px);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 24px 64px rgba(0,0,0,.38)}
+#event-popup-20261225 .evpop-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff}
+#event-popup-20261225 .evpop-img{display:block;width:100%;height:auto;max-width:none;pointer-events:none;-webkit-user-drag:none;user-select:none}
+#event-popup-20261225 .evpop-foot{flex:0 0 auto;display:flex;background:#2b1f1c;border-top:1px solid rgba(255,255,255,.14)}
+#event-popup-20261225 .evpop-foot button{flex:1 1 50%;margin:0;padding:13px 6px;border:0;background:transparent;color:#fff;font-family:inherit;font-size:13.5px;font-weight:600;line-height:1.2;letter-spacing:-.02em;cursor:pointer}
+#event-popup-20261225 .evpop-foot button+button{border-left:1px solid rgba(255,255,255,.18)}
+#event-popup-20261225 .evpop-foot button:active{background:rgba(255,255,255,.12)}
+#event-popup-20261225 .evpop-foot button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+html.evpop-lock,html.evpop-lock body{overflow:hidden!important;overscroll-behavior:contain}
+</style>
+<div id="event-popup-20261225" hidden>
+  <div class="evpop-card" role="dialog" aria-modal="true" aria-label="호반써밋 첨단3지구 12월 25일~27일 선착순 추첨 이벤트 안내">
+    <div class="evpop-scroll">
+      <img class="evpop-img" src="assets/img/hoban-xmas-popup-4x5.jpg" width="960" height="1200" alt="호반써밋 첨단3지구 12.25(금)~12.27(일) 단 3일간 선착순 추첨 EVENT — 1등 갤럭시 폴드8, 2등 닌텐도 스위치2, 3등 스텐리 텀블러, 4등 락앤락 선물 세트, 5등 과자, 아이와 동반 방문 시 레고 또는 인형 지급" decoding="async">
+    </div>
+    <div class="evpop-foot">
+      <button type="button" id="evpopTodayBtn">오늘 하루 보지 않기</button>
+      <button type="button" id="evpopCloseBtn">닫기</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('event-popup-20261225');
+  if (!root) return;
+  var KEY = 'event-popup-20261225-hide-date';
+  var END = new Date('2026-12-27T23:59:59+09:00').getTime();
+  if (Date.now() > END) return; /* 노출 기간 종료 후 자동 숨김 */
+  function kstToday() { return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); }
+  var saved = null;
+  try { saved = window.localStorage.getItem(KEY); } catch (e) {}
+  if (saved === kstToday()) return; /* 오늘 하루 보지 않기 선택됨 */
+
+  var todayBtn = document.getElementById('evpopTodayBtn');
+  var closeBtn = document.getElementById('evpopCloseBtn');
+
+  function onKey(e) {
+    if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); close(); }
+  }
+  function open() {
+    root.hidden = false;
+    document.documentElement.classList.add('evpop-lock');
+    document.addEventListener('keydown', onKey);
+  }
+  function close() {
+    if (root.hidden) return;
+    root.hidden = true;
+    document.documentElement.classList.remove('evpop-lock');
+    document.removeEventListener('keydown', onKey);
+  }
+
+  root.addEventListener('click', function (e) { if (e.target === root) close(); });
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  if (todayBtn) todayBtn.addEventListener('click', function () {
+    try { window.localStorage.setItem(KEY, kstToday()); } catch (e) {}
+    close();
+  });
+  open();
+})();
+</script>
+<!-- ===== /호반써밋 EVENT 팝업 ===== -->
 </body>
 </html>
